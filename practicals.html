@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практичні роботи · Геологічний менеджмент</title>
+<meta name="description" content="Навчальний курс «Геологічний менеджмент», ХНУ імені В. Н. Каразіна">
+<style>
+:root{--bg:#ffffff;--surface:#f3f5f6;--ink:#1f2a30;--ink2:#4a5961;--muted:#6b7880;--line:#d9dfe2;--accent:#b86a17;--accent-soft:#f6ead9;--moss:#4f7461;--dark:#1f2a30;--dark-ink:#e6ebed;--code:#eef1f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14191c;--surface:#1d2428;--ink:#e3e8ea;--ink2:#b9c3c8;--muted:#8c999f;--line:#2f393e;--accent:#e09a4a;--accent-soft:#2e2419;--moss:#8db39e;--dark:#0e1214;--dark-ink:#e6ebed;--code:#232b30}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.2px;display:flex;gap:10px;align-items:center}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}
+nav.main a:hover,nav.main a.on{background:var(--surface);color:var(--ink)}
+.hero{background:var(--dark);color:var(--dark-ink);padding:56px 0 48px}
+.hero .kicker{color:#e09a4a;font-weight:700;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+.hero h1{font-family:Cambria,Georgia,serif;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:10px 0 14px;color:#fff}
+.hero p{max-width:760px;color:#c9d1d5;margin:0 0 22px}
+.btn{display:inline-block;background:#e09a4a;color:#1f2a30;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none;margin:0 10px 10px 0}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #5b6a72}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.fact{background:#2a363d;border-radius:12px;padding:14px 16px}.fact b{display:block;font-size:24px;color:#fff}.fact span{color:#aebac0;font-size:14px}
+main{padding:36px 0 60px}
+h1.page{font-family:Cambria,Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px}
+.lead{color:var(--ink2);font-size:19px;margin:0 0 28px;max-width:820px}
+h2{font-family:Cambria,Georgia,serif;font-size:28px;margin:40px 0 12px;line-height:1.2}
+h3{font-size:20px;margin:28px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--ink);display:block;border:1px solid transparent}
+a.card:hover{border-color:var(--accent)}
+.card .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--ink2);font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:0;list-style:none}
+.steps li{background:var(--surface);border-radius:14px;padding:16px 18px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:flex;width:30px;height:30px;border-radius:50%;background:var(--moss);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:8px}
+.steps li.key::before{background:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:14px 0 22px;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface);font-weight:700}
+.formula{background:var(--dark);color:#fff;border-radius:12px;padding:14px 18px;font-family:Cambria,Georgia,serif;font-style:italic;font-size:20px;text-align:center;margin:16px 0}
+.note{background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin:18px 0}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:36px}
+aside.toc{position:sticky;top:80px;align-self:start;font-size:15px}
+aside.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink2);text-decoration:none}
+aside.toc a.on,aside.toc a:hover{background:var(--surface);color:var(--ink)}
+article.lecture{max-width:780px}article.lecture h2:first-child{margin-top:0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+.pager a{text-decoration:none;background:var(--surface);padding:10px 16px;border-radius:10px;color:var(--ink)}
+.dl{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink);margin:6px 0 20px;border:1px solid var(--line)}
+dl.gloss dt{font-weight:700;margin-top:14px}dl.gloss dd{margin:2px 0 0;color:var(--ink2)}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}.letters a{background:var(--surface);padding:4px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@media (max-width:820px){.layout{grid-template-columns:1fr}aside.toc{position:static}nav.main{margin-left:0}}
+</style></head>
+<body><header class="top"><div class="wrap"><a class="brand" href="index.html"><span class="dot"></span>Геологічний менеджмент</a>
+<nav class="main"><a href="index.html" class="">Про курс</a><a href="lectures.html" class="">Лекції</a><a href="practicals.html" class="on">Практичні</a><a href="individual.html" class="">Індивідуальне завдання</a><a href="control.html" class="">Контроль</a><a href="glossary.html" class="">Глосарій</a><a href="literature.html" class="">Література</a></nav></div></header>
+<main><div class="wrap layout"><aside class="toc"><a href="#pr1">ПР1. Нормативна база надрокористування та процедура отримання спеціального дозволу</a><a href="#pr2">ПР2. Організаційна структура геологорозвідувальної партії та матриця відповідальності RACI</a><a href="#pr3">ПР3. Календарний план геологорозвідувальних робіт (діаграма Ганта)</a><a href="#pr4">ПР4. Мережеве планування, визначення критичного шляху</a><a href="#pr5">ПР5. Паспорт та ієрархічна структура робіт (WBS) геологічного проєкту</a><a href="#pr6">ПР6. Кошторис на проведення геологорозвідувальних робіт</a><a href="#pr7">ПР7. Економічна оцінка проєкту (NPV, IRR, термін окупності)</a><a href="#pr8">ПР8. Матриця ризиків та очікувана грошова вартість</a></aside><article class="lecture">
+<h1 class="page">Практичні роботи</h1><p class="lead">Вісім робіт виконуються в Moodle як тести з розрахунковими задачами,
+завданнями на відповідність і вибір. Підготуйте калькулятор або електронні таблиці.</p>
+<h2>Ключові формули</h2>
+<div class="formula">T = V / (N × n × k)</div><p>Тривалість робіт: V – обсяг, N – норма за зміну, n – змін на добу, k – бригад або верстатів.</p>
+<div class="formula">t = (a + 4m + b) / 6 &nbsp;&nbsp; R = LS − ES</div><p>Очікувана тривалість за PERT і резерв часу роботи.</p>
+<div class="formula">CPI = EV / AC &nbsp;&nbsp; SPI = EV / PV</div><p>Індекси методу освоєного обсягу: менше 1 – перевитрата або відставання.</p>
+<div class="formula">NPV = Σ CF<sub>t</sub> / (1 + r)<sup>t</sup> − I</div><p>Чиста приведена вартість; проєкт прийнятний, якщо NPV &gt; 0 і IRR більша за ставку r.</p>
+<div class="formula">EMV = P<sub>g</sub> · NPV<sub>успіх</sub> − (1 − P<sub>g</sub>) · C<sub>невдача</sub></div><p>Очікувана грошова вартість рішення про буріння.</p>
+<h2 id="pr1">Робота № 1. Нормативна база надрокористування та процедура отримання спеціального дозволу</h2>
+<p><b>Тема лекції:</b> <a href="lectures/lecture-2.html">2. Державне регулювання надрокористування в Україні</a></p>
+<p><b>Мета:</b> навчитися орієнтуватися в повноваженнях органів державного управління надрокористуванням і послідовності отримання спецдозволу.</p><h3>Порядок виконання</h3><ol><li>Опрацюйте лекцію 2 та Кодекс України про надра (ст. 14 – види користування надрами).</li><li>Складіть для себе таблицю «орган – функція» (Держгеонадра, ДКЗ, Держпраці, ДНВП «Геоінформ України»).</li><li>Запишіть етапи електронного аукціону в правильній послідовності: оголошення → заявки і торги → оплата → угода і видача дозволу.</li><li>Проаналізуйте ситуаційні завдання: які правові наслідки має невиконання програми робіт, коли потрібна ОВД.</li></ol>
+<div class="note"><b>Приклад.</b> У тесті: завдання на відповідність «орган – функція», вибір правильної послідовності етапів, ситуаційні задачі.</div>
+<p><b>Оцінювання:</b> тест у Moodle (5–6 завдань), максимум 6 / 4 бали (денна / заочна форма), дві спроби, зараховується найкраща.</p><h2 id="pr2">Робота № 2. Організаційна структура геологорозвідувальної партії та матриця відповідальності RACI</h2>
+<p><b>Тема лекції:</b> <a href="lectures/lecture-3.html">3. Організаційні структури та управління персоналом геологічних підприємств</a></p>
+<p><b>Мета:</b> навчитися обирати організаційну структуру й метод організації робіт і розподіляти відповідальність.</p><h3>Порядок виконання</h3><ol><li>Визначте функції основних посад партії (начальник партії, старший геолог, бурильник, топограф).</li><li>Пам&#x27;ятайте: у матриці RACI для кожного пакета робіт роль A (відповідальний за результат) має лише одна особа.</li><li>Для ситуацій «кілька проєктів одночасно» обирайте матричну структуру, для віддалених цілорічних робіт – вахтовий метод.</li><li>Трудомісткість вахти: людино-зміни = тривалість вахти (діб) × змін на добу × осіб у зміні.</li></ol>
+<div class="note"><b>Приклад.</b> Приклад: вахта 15 діб, 2 зміни по 4 особи → 15 × 2 × 4 = 120 людино-змін.</div>
+<p><b>Оцінювання:</b> тест у Moodle (5–6 завдань), максимум 6 / 4 бали (денна / заочна форма), дві спроби, зараховується найкраща.</p><h2 id="pr3">Робота № 3. Календарний план геологорозвідувальних робіт (діаграма Ганта)</h2>
+<p><b>Тема лекції:</b> <a href="lectures/lecture-4.html">4. Планування та проєктування геологорозвідувальних робіт</a></p>
+<p><b>Мета:</b> навчитися розраховувати тривалість робіт і розміщувати їх на календарному графіку.</p><h3>Порядок виконання</h3><ol><li>Розрахуйте тривалість кожної роботи: T = V / (N × n × k), де V – обсяг, N – норма за зміну, n – змін на добу, k – кількість бригад або верстатів.</li><li>Додайте підготовчі операції (монтаж, демонтаж), якщо вони передбачені умовою.</li><li>Врахуйте тип зв&#x27;язку між роботами: «фініш–старт», «старт–старт» з лагом тощо.</li><li>Ключові події нульової тривалості позначте як віхи.</li></ol>
+<div class="note"><b>Приклад.</b> Приклад: буріння 1500 м, норма 25 м/зміну, 2 зміни, 2 верстати: T = 1500 / (25 × 2 × 2) = 15 діб; з монтажем і демонтажем по 3 доби – 21 доба.</div>
+<p><b>Оцінювання:</b> тест у Moodle (5–6 завдань), максимум 4 / 3 бали (денна / заочна форма), дві спроби, зараховується найкраща.</p><h2 id="pr4">Робота № 4. Мережеве планування, визначення критичного шляху</h2>
+<p><b>Тема лекції:</b> <a href="lectures/lecture-4.html">4. Планування та проєктування геологорозвідувальних робіт</a></p>
+<p><b>Мета:</b> навчитися будувати мережевий графік і знаходити критичний шлях та резерви часу.</p><h3>Порядок виконання</h3><ol><li>Перелічіть усі шляхи від початкової до завершальної роботи і знайдіть їх тривалість.</li><li>Критичний шлях – найдовший; його тривалість дорівнює тривалості проєкту.</li><li>Прямий прохід: ES наступної роботи = максимальний EF попередніх; зворотний прохід: LF попередньої = мінімальний LS наступних.</li><li>Резерв часу R = LS – ES; роботи критичного шляху мають нульовий резерв. Очікувана тривалість за PERT: t = (a + 4m + b) / 6.</li></ol>
+<div class="note"><b>Приклад.</b> Приклад: A = 4; B = 6 і C = 3 після A; D = 8 після B; E = 5 після C; F = 2 після D і E. Шляхи A–B–D–F = 20 діб, A–C–E–F = 14 діб; критичний шлях A–B–D–F; резерв роботи E = 13 – 7 = 6 діб.</div>
+<p><b>Оцінювання:</b> тест у Moodle (5–6 завдань), максимум 4 / 3 бали (денна / заочна форма), дві спроби, зараховується найкраща.</p><h2 id="pr5">Робота № 5. Паспорт та ієрархічна структура робіт (WBS) геологічного проєкту</h2>
+<p><b>Тема лекції:</b> <a href="lectures/lecture-5.html">5. Управління проєктами в геології</a></p>
+<p><b>Мета:</b> навчитися декомпонувати геологічний проєкт і контролювати його виконання методом освоєного обсягу.</p><h3>Порядок виконання</h3><ol><li>Розподіліть пакети робіт за розділами WBS: управління, підготовчий період, польові, лабораторні, камеральні роботи, завершення.</li><li>Перевірте WBS за правилом 100 %: вся робота проєкту і нічого зайвого.</li><li>Визначте стратегію роботи із зацікавленими сторонами за матрицею «влада – інтерес».</li><li>Розрахуйте індекси: CPI = EV / AC, SPI = EV / PV; значення менше 1 – перевитрата або відставання.</li></ol>
+<div class="note"><b>Приклад.</b> Приклад: PV = 1,6 млн грн, EV = 1,4 млн грн, AC = 1,75 млн грн → CPI = 1,4 / 1,75 = 0,80 (перевитрата 20 %).</div>
+<p><b>Оцінювання:</b> тест у Moodle (5–6 завдань), максимум 6 / 4 бали (денна / заочна форма), дві спроби, зараховується найкраща.</p><h2 id="pr6">Робота № 6. Кошторис на проведення геологорозвідувальних робіт</h2>
+<p><b>Тема лекції:</b> <a href="lectures/lecture-6.html">6. Економічна оцінка геологічних проєктів і ресурсів надр</a></p>
+<p><b>Мета:</b> навчитися складати укрупнений кошторис ГРР.</p><h3>Порядок виконання</h3><ol><li>Основні витрати = обсяг кожного виду робіт × кошторисна ціна одиниці.</li><li>Супутні витрати (організація, транспорт, польове забезпечення) – у відсотках від основних.</li><li>Прямі витрати = основні + супутні; накладні – у відсотках від прямих (уважно читайте умову).</li><li>Резерв і плановий прибуток додаються до прямих і накладних; ПДВ нараховується останнім.</li></ol>
+<div class="note"><b>Приклад.</b> Приклад: буріння 800 м × 3500 грн/м = 2800 тис. грн; супутні 15 % → прямі 3220 тис. грн; накладні 18 % від прямих = 579,6 тис. грн.</div>
+<p><b>Оцінювання:</b> тест у Moodle (5–6 завдань), максимум 4 / 3 бали (денна / заочна форма), дві спроби, зараховується найкраща.</p><h2 id="pr7">Робота № 7. Економічна оцінка проєкту (NPV, IRR, термін окупності)</h2>
+<p><b>Тема лекції:</b> <a href="lectures/lecture-6.html">6. Економічна оцінка геологічних проєктів і ресурсів надр</a></p>
+<p><b>Мета:</b> навчитися оцінювати ефективність гірничого чи нафтогазового проєкту.</p><h3>Порядок виконання</h3><ol><li>Виручка = видобуток × вміст × вилучення × ціна; грошовий потік = виручка – експлуатаційні витрати – податки і рента – капіталовкладення.</li><li>Дисконтуйте потоки: PV = CF / (1 + r)^t; NPV = сума PV – інвестиції.</li><li>IRR – ставка, за якої NPV = 0: проєкт прийнятний, якщо IRR більша за ставку дисконтування.</li><li>Термін окупності – рік, у якому накопичений грошовий потік стає додатним (з інтерполяцією всередині року).</li></ol>
+<div class="note"><b>Приклад.</b> Приклад: інвестиції 50 млн грн, потоки 15, 20, 25, 20 млн грн, r = 12 %: PV = 13,39 + 15,94 + 17,79 + 12,71 = 59,84; NPV = 9,84 млн грн; окупність 2 + 15/25 = 2,6 року. В Excel: =НПЗ(12%;15;20;25;20)-50.</div>
+<p><b>Оцінювання:</b> тест у Moodle (5–6 завдань), максимум 4 / 3 бали (денна / заочна форма), дві спроби, зараховується найкраща.</p><h2 id="pr8">Робота № 8. Матриця ризиків та очікувана грошова вартість</h2>
+<p><b>Тема лекції:</b> <a href="lectures/lecture-7.html">7. Управління ризиками, якістю та екологічний менеджмент у надрокористуванні</a></p>
+<p><b>Мета:</b> навчитися оцінювати ризики та ухвалювати рішення в умовах невизначеності.</p><h3>Порядок виконання</h3><ol><li>Рейтинг ризику = імовірність × вплив (шкала 1–5); зони: 1–4 зелена, 5–12 жовта, 15–25 червона.</li><li>Оберіть стратегію реагування: уникнення, передача, зниження, прийняття.</li><li>EMV = Pg × NPV успіху – (1 – Pg) × витрати невдачі; рішення доцільне, якщо EMV &gt; 0.</li><li>Вартість додаткової інформації = EMV з інформацією – EMV без неї.</li></ol>
+<div class="note"><b>Приклад.</b> Приклад: Pg = 0,2; NPV успіху 60 млн грн; витрати невдачі 10 млн грн → EMV = 12 – 8 = 4 млн грн, буріння доцільне.</div>
+<p><b>Оцінювання:</b> тест у Moodle (5–6 завдань), максимум 6 / 4 бали (денна / заочна форма), дві спроби, зараховується найкраща.</p></article></div></main>
+<footer><div class="wrap">Навчальна дисципліна «Геологічний менеджмент» · Кафедра фундаментальної та прикладної геології,
+ХНУ імені В. Н. Каразіна · Розробник: доц. Самчук І. М. · Дистанційний курс: <a href="https://moodle.karazin.ua/course/view.php?id=12237">Moodle</a></div></footer>
+</body></html>
