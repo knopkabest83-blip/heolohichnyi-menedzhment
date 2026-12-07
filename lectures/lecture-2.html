@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лекція 2 · Геологічний менеджмент</title>
+<meta name="description" content="Навчальний курс «Геологічний менеджмент», ХНУ імені В. Н. Каразіна">
+<style>
+:root{--bg:#ffffff;--surface:#f3f5f6;--ink:#1f2a30;--ink2:#4a5961;--muted:#6b7880;--line:#d9dfe2;--accent:#b86a17;--accent-soft:#f6ead9;--moss:#4f7461;--dark:#1f2a30;--dark-ink:#e6ebed;--code:#eef1f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14191c;--surface:#1d2428;--ink:#e3e8ea;--ink2:#b9c3c8;--muted:#8c999f;--line:#2f393e;--accent:#e09a4a;--accent-soft:#2e2419;--moss:#8db39e;--dark:#0e1214;--dark-ink:#e6ebed;--code:#232b30}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.2px;display:flex;gap:10px;align-items:center}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}
+nav.main a:hover,nav.main a.on{background:var(--surface);color:var(--ink)}
+.hero{background:var(--dark);color:var(--dark-ink);padding:56px 0 48px}
+.hero .kicker{color:#e09a4a;font-weight:700;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+.hero h1{font-family:Cambria,Georgia,serif;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:10px 0 14px;color:#fff}
+.hero p{max-width:760px;color:#c9d1d5;margin:0 0 22px}
+.btn{display:inline-block;background:#e09a4a;color:#1f2a30;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none;margin:0 10px 10px 0}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #5b6a72}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.fact{background:#2a363d;border-radius:12px;padding:14px 16px}.fact b{display:block;font-size:24px;color:#fff}.fact span{color:#aebac0;font-size:14px}
+main{padding:36px 0 60px}
+h1.page{font-family:Cambria,Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px}
+.lead{color:var(--ink2);font-size:19px;margin:0 0 28px;max-width:820px}
+h2{font-family:Cambria,Georgia,serif;font-size:28px;margin:40px 0 12px;line-height:1.2}
+h3{font-size:20px;margin:28px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--ink);display:block;border:1px solid transparent}
+a.card:hover{border-color:var(--accent)}
+.card .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--ink2);font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:0;list-style:none}
+.steps li{background:var(--surface);border-radius:14px;padding:16px 18px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:flex;width:30px;height:30px;border-radius:50%;background:var(--moss);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:8px}
+.steps li.key::before{background:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:14px 0 22px;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface);font-weight:700}
+.formula{background:var(--dark);color:#fff;border-radius:12px;padding:14px 18px;font-family:Cambria,Georgia,serif;font-style:italic;font-size:20px;text-align:center;margin:16px 0}
+.note{background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin:18px 0}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:36px}
+aside.toc{position:sticky;top:80px;align-self:start;font-size:15px}
+aside.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink2);text-decoration:none}
+aside.toc a.on,aside.toc a:hover{background:var(--surface);color:var(--ink)}
+article.lecture{max-width:780px}article.lecture h2:first-child{margin-top:0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+.pager a{text-decoration:none;background:var(--surface);padding:10px 16px;border-radius:10px;color:var(--ink)}
+.dl{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink);margin:6px 0 20px;border:1px solid var(--line)}
+dl.gloss dt{font-weight:700;margin-top:14px}dl.gloss dd{margin:2px 0 0;color:var(--ink2)}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}.letters a{background:var(--surface);padding:4px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@media (max-width:820px){.layout{grid-template-columns:1fr}aside.toc{position:static}nav.main{margin-left:0}}
+</style></head>
+<body><header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="dot"></span>Геологічний менеджмент</a>
+<nav class="main"><a href="../index.html" class="">Про курс</a><a href="../lectures.html" class="on">Лекції</a><a href="../practicals.html" class="">Практичні</a><a href="../individual.html" class="">Індивідуальне завдання</a><a href="../control.html" class="">Контроль</a><a href="../glossary.html" class="">Глосарій</a><a href="../literature.html" class="">Література</a></nav></div></header>
+<main><div class="wrap layout"><aside class="toc"><a href="lecture-1.html" class="">1. Сутність і специфіка менеджменту в геологічній галузі</a><a href="lecture-2.html" class="on">2. Державне регулювання надрокористування в Україні</a><a href="lecture-3.html" class="">3. Організаційні структури та управління персоналом геологічних підприємств</a><a href="lecture-4.html" class="">4. Планування та проєктування геологорозвідувальних робіт</a><a href="lecture-5.html" class="">5. Управління проєктами в геології</a><a href="lecture-6.html" class="">6. Економічна оцінка геологічних проєктів і ресурсів надр</a><a href="lecture-7.html" class="">7. Управління ризиками, якістю та екологічний менеджмент у надрокористуванні</a><a href="lecture-8.html" class="">8. Цифрові технології та управління геологічною інформацією</a></aside><article class="lecture">
+<a class="dl" href="../presentations/lecture-2.pptx" download>⬇ Презентація до лекції 2 (PowerPoint)</a>
+<h2>Лекція 2. Державне регулювання надрокористування в Україні</h2>
+<p><strong>План</strong></p>
+<ol>
+<li>Законодавча база надрокористування.</li>
+<li>Органи державного управління та контролю.</li>
+<li>Види користування надрами. Спеціальні дозволи.</li>
+<li>Порядок надання спецдозволів: електронні аукціони, угода про умови користування.</li>
+<li>Угоди про розподіл продукції.</li>
+<li>Державний облік запасів, геологічна інформація, оцінка впливу на довкілля.</li>
+</ol>
+
+<h3>1. Законодавча база</h3>
+<p>Відповідно до ст. 13 Конституції України надра є об'єктом права власності Українського народу. Основні нормативні акти:</p>
+<ul>
+<li><strong>Кодекс України про надра</strong> (1994) – базовий закон: види користування надрами, права й обов'язки надрокористувачів, спецдозволи,
+облік запасів, охорона надр;</li>
+<li><strong>Гірничий закон України</strong>, закони «Про нафту і газ», «Про угоди про розподіл продукції», «Про оцінку впливу на довкілля»,
+«Про охорону навколишнього природного середовища»;</li>
+<li><strong>Податковий кодекс України</strong> – рентна плата за користування надрами;</li>
+<li>постанови Кабінету Міністрів: Порядок надання спеціальних дозволів на користування надрами (№ 615 від 30.05.2011),
+Порядок проведення електронних аукціонів з продажу спецдозволів, Класифікація запасів і ресурсів корисних копалин державного фонду надр
+(№ 432 від 05.05.1997) та ін.</li>
+</ul>
+<p>Законодавство про надра активно реформується (дерегуляція, електронні аукціони, цифровізація). Завжди перевіряйте чинну редакцію на zakon.rada.gov.ua.</p>
+
+<h3>2. Органи управління і контролю</h3>
+<ul>
+<li><strong>Верховна Рада України</strong> – законодавче регулювання, затвердження загальнодержавних програм розвитку мінерально-сировинної бази.</li>
+<li><strong>Кабінет Міністрів України</strong> – порядки надання спецдозволів, проведення аукціонів, класифікація запасів.</li>
+<li><strong>Міністерство, що формує політику у сфері надрокористування</strong>, та <strong>Державна служба геології та надр України</strong>
+(Держгеонадра) – реалізує політику: надає, зупиняє і анулює спецдозволи, організовує аукціони, здійснює державний геологічний контроль,
+веде державний баланс запасів (через підвідомчі установи).</li>
+<li><strong>Державна комісія України по запасах корисних копалин (ДКЗ)</strong> – державна експертиза та оцінка запасів і ресурсів, апробація
+геологічних матеріалів.</li>
+<li><strong>Держпраці</strong> – державний гірничий нагляд, безпека робіт; <strong>Державна екологічна інспекція</strong> – контроль охорони довкілля.</li>
+<li><strong>Органи місцевого самоврядування</strong> – погодження надання надр, розпорядження надрами для видобування загальнопоширених корисних копалин місцевого значення.</li>
+</ul>
+
+<h3>3. Види користування надрами</h3>
+<p>Кодекс про надра (ст. 14) виділяє такі види користування надрами:</p>
+<ul>
+<li>геологічне вивчення, у тому числі дослідно-промислова розробка родовищ;</li>
+<li>видобування корисних копалин;</li>
+<li>будівництво та експлуатація підземних споруд, не пов'язаних з видобуванням корисних копалин (зокрема зберігання газу, захоронення відходів);</li>
+<li>створення геологічних територій та об'єктів, що мають важливе наукове, культурне, рекреаційно-оздоровче значення;</li>
+<li>виконання робіт (надання послуг) за угодами про розподіл продукції;</li>
+<li>задоволення інших потреб.</li>
+</ul>
+<p><strong>Спеціальний дозвіл на користування надрами</strong> – документ, що засвідчує право юридичної або фізичної особи користуватися ділянкою
+надр протягом визначеного строку. Невід'ємною частиною дозволу є <strong>угода про умови користування надрами</strong> з
+<strong>програмою робіт</strong> (обсяги, терміни, етапи). Порушення умов угоди є підставою для зупинення або анулювання дозволу.</p>
+
+<h3>4. Порядок надання спецдозволів</h3>
+<p>Основний спосіб – <strong>електронний аукціон</strong> на майданчиках системи Prozorro.Продажі. Типова послідовність:</p>
+<ol>
+<li>Формування переліку ділянок надр, які виставляються на аукціон (за ініціативою держави або заявника), погодження з органами місцевого самоврядування.</li>
+<li>Оголошення аукціону: стартова ціна (розраховується на основі вартості запасів / ресурсів), пакет аукціонної документації, геологічна інформація.</li>
+<li>Подання заявок і гарантійних внесків учасниками, торги.</li>
+<li>Визначення переможця, оплата ціни дозволу, підписання угоди про умови користування надрами, видача спецдозволу.</li>
+</ol>
+<p>Законодавство передбачає також випадки надання дозволів <strong>без аукціону</strong> (наприклад, власнику дозволу на геологічне вивчення
+для переходу до видобування відкритого ним родовища, для видобування підземних вод для певних потреб, за угодами про розподіл продукції).
+Конкретний перелік встановлюється ст. 16 Кодексу та Порядком № 615 у чинній редакції.</p>
+<p>Надрокористувач сплачує <strong>рентну плату</strong> за користування надрами (Податковий кодекс) і зобов'язаний: виконувати програму
+робіт, подавати звітність, забезпечувати охорону надр і довкілля, передавати геологічну інформацію до державного фонду, здійснювати
+рекультивацію земель.</p>
+
+<h3>5. Угоди про розподіл продукції (УРП)</h3>
+<p>УРП – договір, за яким держава доручає інвестору проведення пошуку, розвідки та видобування корисних копалин на визначеній ділянці
+надр на умовах розподілу виробленої продукції. Інвестор несе витрати й ризики, а після початку видобутку отримує частину продукції для
+компенсації витрат (<em>компенсаційна продукція</em>) і частку прибуткової продукції. Механізм регулює Закон України «Про угоди про розподіл
+продукції» (1999). УРП застосовують переважно для великих нафтогазових проєктів.</p>
+
+<h3>6. Облік запасів, геологічна інформація, ОВД</h3>
+<p><strong>Державний облік запасів</strong> ведеться у <em>Державному балансі запасів корисних копалин України</em>; запаси ставляться на облік
+після державної експертизи (ДКЗ). Щорічно надрокористувачі подають звітність про рух запасів.</p>
+<p><strong>Геологічна інформація</strong> – документовані відомості про надра, отримані під час ГРР (звіти, карти, керн, свердловинні дані).
+Інформація, отримана за рахунок державного бюджету, є власністю держави; її зберігає фонд геологічної інформації (ДНВП «Геоінформ України»)
+та надає у користування відповідно до встановленого порядку.</p>
+<p><strong>Оцінка впливу на довкілля (ОВД)</strong> – обов'язкова процедура для видобування корисних копалин та інших видів діяльності з
+визначеного законом переліку. Етапи: повідомлення про плановану діяльність → звіт з ОВД → громадське обговорення → висновок з ОВД, який
+враховується при ухваленні рішення про провадження діяльності.</p>
+
+<h3>Питання для самоперевірки</h3>
+<ol>
+<li>Хто є власником надр в Україні? Які закони регулюють надрокористування?</li>
+<li>Назвіть функції Держгеонадр і ДКЗ.</li>
+<li>Які види користування надрами передбачає Кодекс про надра?</li>
+<li>Що таке угода про умови користування надрами і програма робіт?</li>
+<li>Опишіть етапи отримання спецдозволу через електронний аукціон.</li>
+<li>У чому суть угоди про розподіл продукції?</li>
+<li>Для чого проводиться ОВД і які її основні етапи?</li>
+</ol>
+<p><strong>Література:</strong> [1], [2], [3], [8], [9]; ресурси: zakon.rada.gov.ua, geo.gov.ua, prozorro.sale.</p>
+<div class="pager"><a href="lecture-1.html">← Лекція 1</a><a href="lecture-3.html">Лекція 3 →</a></div></article></div></main>
+<footer><div class="wrap">Навчальна дисципліна «Геологічний менеджмент» · Кафедра фундаментальної та прикладної геології,
+ХНУ імені В. Н. Каразіна · Розробник: доц. Самчук І. М. · Дистанційний курс: <a href="https://moodle.karazin.ua/course/view.php?id=12237">Moodle</a></div></footer>
+</body></html>
